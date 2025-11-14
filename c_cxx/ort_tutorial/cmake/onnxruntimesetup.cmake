@@ -16,7 +16,7 @@ else()
   if(WIN32)
     find_file(ONNXRUNTIME_DLL onnxruntime.dll HINTS ${ONNX_RUNTIME_PATH} ${ONNX_RUNTIME_PATH}/lib REQUIRED)
     find_file(ONNXRUNTIME_PROVIDERS_SHARED_DLL onnxruntime_providers_shared.dll HINTS ${ONNX_RUNTIME_PATH} ${ONNX_RUNTIME_PATH}/lib REQUIRED)
-    find_file(ONNXRUNTIME_TRT_EP_DLL onnxruntime_providers_n    v_tensorrt_rtx.dll HINTS ${ONNX_RUNTIME_PATH} ${ONNX_RUNTIME_PATH}/lib REQUIRED)
+    find_file(ONNXRUNTIME_TRT_EP_DLL onnxruntime_providers_nv_tensorrt_rtx.dll HINTS ${ONNX_RUNTIME_PATH} ${ONNX_RUNTIME_PATH}/lib REQUIRED)
     find_file(ONNXRUNTIME_CUDA_EP_DLL onnxruntime_providers_cuda.dll HINTS ${ONNX_RUNTIME_PATH} ${ONNX_RUNTIME_PATH}/lib)
 
     find_file(TRTRTX_DLL NAMES tensorrt_rtx_1_1.dll tensorrt_rtx_1_2.dll tensorrt_rtx_1_3.dll HINTS ${TRTRTX_RUNTIME_PATH} ${TRTRTX_RUNTIME_PATH}/lib)
@@ -25,7 +25,7 @@ else()
   endif()
 
   find_path(ONNXRUNTIME_INCLUDE
-      onnxruntime/core/session/onnxruntime_cxx_api.h
+      onnxruntime_cxx_api.h
       HINTS ${ONNX_RUNTIME_PATH}/include
       REQUIRED)
   add_library(onnxruntime_interface INTERFACE)
